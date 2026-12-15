@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Movie Explorer</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+   <header>
+    <nav class="navbar">
+        <h1 class="logo">MOVIE<span>EXPLORER</span></h1>
+
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#movies">Popular</a></li>
+            <li><a href="#favourites">My Favourites</a></li>
+            <li><a href="#watchlist">My Watchlist</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="hero-eyebrow">YOUR PERSONAL MOVIE GUIDE</p>
+        <h2>Find a story <span>worth watching.</span></h2>
+        <p class="hero-description">
+            Explore popular hits and Indian cinema, then save the movies you love.
+        </p>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search your favourite movie..."
+            >
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <div class="hero-footer">
+            <a href="#movies" class="hero-link">Explore movies <span aria-hidden="true">&rarr;</span></a>
+            <p>Discover popular picks, regional cinema, and more.</p>
+        </div>
+    </div>
+</section>
+
+   <main id="movies">
+       <!-- Sorting Options -->
+<div class="filter-container">
+
+    <div class="filter-group">
+        <label for="sortSelect">Sort Movies:</label>
+
+        <select id="sortSelect">
+            <option value="popularity.desc">Most Popular</option>
+            <option value="vote_average.desc">Highest Rated</option>
+            <option value="release_date.desc">Newest First</option>
+            <option value="release_date.asc">Oldest First</option>
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label for="ratingFilter">Minimum Rating:</label>
+
+        <select id="ratingFilter">
+            <option value="0">All Ratings</option>
+            <option value="5">5+ Stars</option>
+            <option value="6">6+ Stars</option>
+            <option value="7">7+ Stars</option>
+            <option value="8">8+ Stars</option>
+        </select>
+    </div>
+
+</div>
+
+
+    <h2 id="sectionTitle">Popular Movies</h2>
+
+    <!-- Movie Categories -->
+    <div class="category-buttons">
+        <button onclick="fetchMovieCategory('popular')">
+            Popular
+        </button>
+
+        <button onclick="fetchMovieCategory('top_rated')">
+            Top Rated
+        </button>
+
+        <button onclick="fetchMovieCategory('upcoming')">
+            Upcoming
+        </button>
+    </div>
+
+    <div class="industry-filter">
+        <label for="industrySelect">Indian Film Industry:</label>
+        <select id="industrySelect">
+            <option value="">Select an industry</option>
+            <option value="all_industries">All Industries</option>
+            <option value="all_languages">All Languages</option>
+            <optgroup label="Film Industries">
+                <option value="bollywood">Bollywood</option>
+                <option value="tollywood">Tollywood</option>
+                <option value="kollywood">Kollywood</option>
+                <option value="mollywood">Mollywood</option>
+                <option value="sandalwood">Sandalwood</option>
+                <option value="ollywood">Ollywood</option>
+                <option value="bhojiwood">Bhojiwood</option>
+                <option value="dhollywood">Dhollywood</option>
+                <option value="jollywood">Jollywood</option>
+                <option value="chhollywood">Chhollywood</option>
+                <option value="coastalwood">Coastalwood</option>
+            </optgroup>
+        </select>
+    </div>
+
+    <!-- Genre Filter -->
+    <div class="genre-filter">
+        <label for="genreSelect">Filter by Genre:</label>
+
+        <select id="genreSelect">
+            <option value="">All Genres</option>
+        </select>
+    </div>
+
+    <div id="movieContainer" class="movie-container"></div>
+    <button id="loadMoreBtn" class="load-more-btn">
+        Load More Movies
+    </button>
+</main>
+
+    <!-- Favourites Section -->
+    <section id="favourites">
+        <h2>My Favourite Movies</h2>
+        <div id="favouriteContainer" class="movie-container"></div>
+    </section>
+    <!-- Movie Details Popup -->
+<div id="movieModal" class="movie-modal">
+    <div class="modal-content">
+        <button id="closeModal" class="close-btn">&times;</button>
+
+        <div id="movieDetails">
+            <!-- Movie details will appear here -->
+        </div>
+    </div>
+</div>
+<!-- Watchlist Section -->
+<section id="watchlist">
+    <h2>My Watchlist</h2>
+
+    <div id="watchlistContainer" class="movie-container"></div>
+</section>
+
+<!-- Notification -->
+<div id="toast" class="toast"></div>
+    <footer>
+        <p>© 2026 Movie Explorer. All rights reserved.</p>
+    </footer>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
