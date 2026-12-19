@@ -28,6 +28,10 @@ body {
     color: white;
 }
 
+.logo {
+    text-decoration: none;
+}
+
 .nav-links {
     display: flex;
     gap: 25px;
@@ -117,6 +121,251 @@ footer {
 
     .search-box input {
         width: 65%;
+    }
+}
+
+/* Login Page */
+.login-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(229, 9, 20, .22), transparent 34%),
+        #101010;
+}
+
+.login-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(340px, .9fr);
+}
+
+.login-intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 55px 8%;
+    background:
+        linear-gradient(90deg, rgba(8,8,8,.98), rgba(8,8,8,.68)),
+        url("https://image.tmdb.org/t/p/original/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.login-logo {
+    align-self: flex-start;
+    text-decoration: none;
+}
+
+.login-intro > div {
+    max-width: 620px;
+    padding-bottom: 8vh;
+}
+
+.login-eyebrow {
+    margin-bottom: 18px;
+    color: #ff5d67;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.login-intro h1 {
+    margin-bottom: 22px;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -2px;
+}
+
+.login-intro > div > p:last-child {
+    max-width: 540px;
+    color: #ccc;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.login-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 55px clamp(28px, 7vw, 90px);
+    background: #151515;
+}
+
+.back-link {
+    align-self: flex-start;
+    margin-bottom: 48px;
+    color: #aaa;
+    text-decoration: none;
+}
+
+.back-link:hover {
+    color: white;
+}
+
+.login-card h2 {
+    margin-bottom: 10px;
+    font-size: 38px;
+}
+
+.login-subtitle {
+    margin-bottom: 32px;
+    color: #aaa;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-form > label {
+    margin-bottom: 8px;
+    color: #ddd;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.login-form > input,
+.password-field input {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+    border: 1px solid #444;
+    border-radius: 8px;
+    outline: none;
+    background: #222;
+    color: white;
+    font-size: 16px;
+}
+
+.login-form input:focus {
+    border-color: #e50914;
+    box-shadow: 0 0 0 3px rgba(229, 9, 20, .15);
+}
+
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 72px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 13px;
+    right: 12px;
+    border: none;
+    background: transparent;
+    color: #bbb;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    color: white;
+}
+
+.login-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin: 2px 0 28px;
+    color: #bbb;
+    font-size: 14px;
+}
+
+.remember-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.login-options a {
+    color: #bbb;
+}
+
+.login-options a:hover {
+    color: white;
+}
+
+.login-submit {
+    padding: 14px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #e50914;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.login-submit:hover {
+    background: #b20710;
+}
+
+.login-status {
+    min-height: 20px;
+    margin-top: 14px;
+    color: #75d69c;
+    font-size: 14px;
+}
+
+.login-note {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #333;
+    color: #888;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media (max-width: 850px) {
+    .login-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .login-intro {
+        min-height: 330px;
+        padding: 35px 7%;
+    }
+
+    .login-intro > div {
+        padding: 70px 0 20px;
+    }
+
+    .login-intro h1 {
+        font-size: clamp(38px, 10vw, 58px);
+    }
+
+    .login-card {
+        padding: 45px 7%;
+    }
+
+    .back-link {
+        margin-bottom: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-intro {
+        min-height: 300px;
+    }
+
+    .login-intro h1 {
+        font-size: 38px;
+    }
+
+    .login-intro > div > p:last-child {
+        font-size: 16px;
+    }
+
+    .login-card h2 {
+        font-size: 32px;
+    }
+
+    .login-options {
+        align-items: flex-start;
+        flex-direction: column;
     }
 }
 
@@ -346,6 +595,10 @@ body {
     color: #e50914;
 }
 
+.nav-links a.active {
+    color: #e50914;
+}
+
 /* Hero Section */
 .hero {
     min-height: 570px;
@@ -483,6 +736,56 @@ body {
 main,
 #favourites {
     padding: 45px 7%;
+}
+
+/* Saved Movies Pages */
+.saved-movies-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.saved-movies-main {
+    flex: 1;
+    min-height: 540px;
+    padding-top: 70px;
+    padding-bottom: 70px;
+}
+
+.saved-movies-heading {
+    margin-bottom: 35px;
+}
+
+.saved-movies-heading h1 {
+    margin-bottom: 12px;
+    font-size: clamp(36px, 6vw, 58px);
+}
+
+.saved-movies-heading > p:last-child {
+    color: #aaa;
+    font-size: 17px;
+}
+
+.saved-movies-eyebrow {
+    margin-bottom: 14px;
+    color: #ff5d67;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.saved-movies-empty {
+    padding: 35px;
+    border: 1px solid #333;
+    border-radius: 10px;
+    background: #181818;
+    color: #bbb;
+    text-align: center;
+}
+
+.saved-movies-empty a {
+    margin-left: 6px;
+    color: #ff5d67;
 }
 
 main h2,

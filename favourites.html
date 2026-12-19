@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favourites | Movie Explorer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="saved-movies-page" data-saved-page="favourites">
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">MOVIE<span>EXPLORER</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#movies">Popular</a></li>
+                <li><a class="active" href="favourites.html">My Favourites</a></li>
+                <li><a href="watchlist.html">My Watchlist</a></li>
+                <li><a id="loginNavLink" href="login.html">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="saved-movies-main">
+        <div class="saved-movies-heading">
+            <p class="saved-movies-eyebrow">YOUR COLLECTION</p>
+            <h1>My Favourite Movies</h1>
+            <p>Every movie you have added to your favourites.</p>
+        </div>
+
+        <div id="savedMoviesContainer" class="movie-container"></div>
+        <p id="savedMoviesEmpty" class="saved-movies-empty" hidden>
+            You have no favourite movies yet.
+            <a href="index.html#movies">Explore movies</a>
+        </p>
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <footer>
+        <p>© 2026 Movie Explorer. All rights reserved.</p>
+    </footer>
+
+    <script src="saved-movies.js"></script>
+</body>
+</html>

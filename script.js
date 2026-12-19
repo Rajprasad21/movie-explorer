@@ -15,6 +15,7 @@ const sectionTitle = document.getElementById("sectionTitle");
 const genreSelect = document.getElementById("genreSelect");
 const industrySelect = document.getElementById("industrySelect");
 const loadMoreBtn = document.getElementById("loadMoreBtn");
+const loginNavLink = document.getElementById("loginNavLink");
 
 // Movie data
 let movies = [];
@@ -23,6 +24,39 @@ let currentParams = {};
 let currentPage = 0;
 let totalPages = 1;
 let latestMovieRequest = 0;
+
+function getStoredUser() {
+    return localStorage.getItem("movieExplorerUser") ||
+        sessionStorage.getItem("movieExplorerUser");
+}
+
+function updateLoginNavigation() {
+    if (!loginNavLink) {
+        return;
+    }
+
+    if (getStoredUser()) {
+        loginNavLink.textContent = "Sign out";
+        loginNavLink.href = "#";
+    } else {
+        loginNavLink.textContent = "Login";
+        loginNavLink.href = "login.html";
+    }
+}
+
+if (loginNavLink) {
+    loginNavLink.addEventListener("click", function(event) {
+        if (!getStoredUser()) {
+            return;
+        }
+
+        event.preventDefault();
+        localStorage.removeItem("movieExplorerUser");
+        sessionStorage.removeItem("movieExplorerUser");
+        updateLoginNavigation();
+        showToast("Signed out successfully!");
+    });
+}
 
 // Load favourites from LocalStorage
 let favourites = JSON.parse(localStorage.getItem("favourites")) || [];
@@ -281,6 +315,10 @@ function toggleFavourite(id) {
 
 // Display favourite movies
 function displayFavourites() {
+    if (!favouriteContainer) {
+        return;
+    }
+
     favouriteContainer.innerHTML = "";
 
     if (favourites.length === 0) {
@@ -456,6 +494,9 @@ function toggleWatchlist(id) {
 }
 // Display watchlist
 function displayWatchlist() {
+    if (!watchlistContainer) {
+        return;
+    }
 
     watchlistContainer.innerHTML = "";
 
@@ -554,6 +595,5 @@ loadMoreBtn.hidden = true;
 
 testAPI();
 fetchPopularMovies();
-displayFavourites();
-displayWatchlist();
 loadGenres();
+updateLoginNavigation();
